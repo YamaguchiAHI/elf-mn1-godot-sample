@@ -1,0 +1,5 @@
+# Text files are stored with LF line endings, as in Godot's own project template.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.glb binary

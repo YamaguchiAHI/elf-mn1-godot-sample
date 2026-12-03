@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 500" width="1300" height="500">
+  <!-- What the panel shows while the runtime sees no face: the engine's XR camera alone vs this sample. -->
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans JP', sans-serif; fill: #1f2733; font-size: 18px; }
+      .b { font-weight: 700; }
+      .s { font-size: 15px; fill: #4a5566; }
+      .w { fill: #ffffff; }
+      .c { font-family: 'Noto Sans Mono', 'Noto Sans JP', monospace; font-size: 15px; fill: #0b5cad; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5566"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="500" fill="#ffffff"/>
+
+  <!-- time -->
+  <line x1="300" y1="70" x2="1270" y2="70" stroke="#4a5566" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="450" y="56" text-anchor="middle" class="b">顔を検出している</text>
+  <text x="780" y="56" text-anchor="middle" class="b">顔が検出範囲から外れた</text>
+  <text x="1110" y="56" text-anchor="middle" class="b">顔が戻った</text>
+  <line x1="600" y1="62" x2="600" y2="400" stroke="#c9d1dc" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="960" y1="62" x2="960" y2="400" stroke="#c9d1dc" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- row 1: the runtime -->
+  <text x="40" y="134" class="b">ランタイムが返すもの</text>
+  <rect x="304" y="96" width="292" height="70" rx="8" fill="#f4f6f9" stroke="#9aa5b4" stroke-width="1.5"/>
+  <text x="450" y="137" text-anchor="middle">目の位置と視野</text>
+  <rect x="604" y="96" width="352" height="70" rx="8" fill="#fdecec" stroke="#d62728" stroke-width="1.5"/>
+  <text x="780" y="124" text-anchor="middle">描画に使えない視野</text>
+  <text x="780" y="150" text-anchor="middle" class="s">ログに <tspan class="c">p_top &lt;= p_bottom</tspan> が出続ける</text>
+  <rect x="964" y="96" width="292" height="70" rx="8" fill="#f4f6f9" stroke="#9aa5b4" stroke-width="1.5"/>
+  <text x="1110" y="137" text-anchor="middle">目の位置と視野</text>
+
+  <!-- row 2: the engine's XR camera alone -->
+  <text x="40" y="224" class="b">標準の XRCamera3D</text>
+  <text x="40" y="248" class="s">だけで描いた場合</text>
+  <rect x="304" y="196" width="292" height="70" rx="8" fill="#e9f6ec" stroke="#4caf6a" stroke-width="1.5"/>
+  <text x="450" y="237" text-anchor="middle">立方体が見える</text>
+  <rect x="604" y="196" width="352" height="70" rx="8" fill="#9a9a9a"/>
+  <text x="780" y="237" text-anchor="middle" class="w b">パネルが灰色一色</text>
+  <rect x="964" y="196" width="292" height="70" rx="8" fill="#e9f6ec" stroke="#4caf6a" stroke-width="1.5"/>
+  <text x="1110" y="237" text-anchor="middle">立方体が見える</text>
+
+  <!-- row 3: this sample -->
+  <text x="40" y="324" class="b">このサンプル</text>
+  <text x="40" y="348" class="s">（目ごとのカメラ）</text>
+  <rect x="304" y="296" width="292" height="70" rx="8" fill="#e9f6ec" stroke="#4caf6a" stroke-width="1.5"/>
+  <text x="450" y="326" text-anchor="middle">いまの目の位置から描く</text>
+  <text x="450" y="350" text-anchor="middle" class="s">見る向きに合わせて画像が変わる</text>
+  <rect x="604" y="296" width="352" height="70" rx="8" fill="#e8f1fb" stroke="#5b9bd5" stroke-width="1.5"/>
+  <text x="780" y="326" text-anchor="middle">最後の正しい目の位置から描き続ける</text>
+  <text x="780" y="350" text-anchor="middle" class="s">立方体は回り続け、視点だけが止まる</text>
+  <rect x="964" y="296" width="292" height="70" rx="8" fill="#e9f6ec" stroke="#4caf6a" stroke-width="1.5"/>
+  <text x="1110" y="326" text-anchor="middle">いまの目の位置から描く</text>
+  <text x="1110" y="350" text-anchor="middle" class="s">見る向きに合わせて画像が変わる</text>
+
+  <text x="40" y="440" class="s">起動直後などにランタイムが一瞬だけ返す、あり得ない目の位置も使いません（パネルの前にあるか、距離が 20 cm〜1.5 m か、</text>
+  <text x="40" y="464" class="s">左右の目の間隔が 10 cm 未満かで判定）。使わなかったときも、最後の正しい位置で描きます。</text>
+</svg>

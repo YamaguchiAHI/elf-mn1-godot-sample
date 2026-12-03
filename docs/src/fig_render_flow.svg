@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 800" width="1500" height="800">
+  <!-- How main.gd draws: the scene through one camera per eye, the two pictures on a sheet that only XRCamera3D shows, then the runtime. -->
+<rect width="1500" height="800" fill="#ffffff"/>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55606b"/></marker>
+  <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fd6"/></marker>
+  <g id="cube"><rect x="-13" y="-13" width="26" height="26" fill="#f08a2e" transform="rotate(18)"/></g>
+  <g id="ball"><circle r="11" fill="#3d8be8"/></g>
+  <g id="pic"><rect x="-34" y="-60" width="68" height="120" rx="3" fill="#202838"/><use href="#ball" x="0" y="-28"/><use href="#cube" x="0" y="10"/></g>
+  <g id="cam"><rect x="-17" y="-14" width="34" height="24" rx="4" fill="#4a5563"/><path d="M-9,10 L9,10 L13,22 L-13,22 z" fill="#4a5563"/></g>
+</defs>
+<style>
+ text{font-family:'Noto Sans JP',sans-serif}
+ .t{font-size:20px;fill:#1d2329;font-weight:700}
+ .s{font-size:16px;fill:#46505b}
+ .m{font-size:15px;fill:#2f6fd6;font-family:'Noto Sans Mono','Noto Sans JP',monospace}
+ .box{fill:#f6f8fb;stroke:#cdd6e0;stroke-width:2}
+ .hl{fill:#eef4ff;stroke:#2f6fd6;stroke-width:2.5}
+ .ln{stroke:#55606b;stroke-width:3;fill:none}
+ .lb{stroke:#2f6fd6;stroke-width:3;fill:none;stroke-dasharray:8 6}
+</style>
+
+<text x="750" y="40" text-anchor="middle" class="t" style="font-size:24px">このテンプレートでの描画の流れ</text>
+
+<g transform="translate(0,40)">
+<!-- 1 scene -->
+<rect class="box" x="20" y="80" width="200" height="300" rx="14"/>
+<text x="120" y="115" text-anchor="middle" class="t">① シーン</text>
+<use href="#ball" x="120" y="185"/><use href="#cube" x="120" y="235"/>
+<text x="120" y="300" text-anchor="middle" class="s">立方体・球など</text>
+<text x="120" y="324" text-anchor="middle" class="s">（レイヤー 1〜19）</text>
+
+<path class="ln" d="M222,230 L262,230" marker-end="url(#ar)"/>
+
+<!-- 2 eye cameras -->
+<rect class="box" x="265" y="80" width="300" height="300" rx="14"/>
+<text x="415" y="115" text-anchor="middle" class="t">② 目ごとのカメラで描画</text>
+<use href="#cam" x="350" y="165"/><text x="350" y="208" text-anchor="middle" class="s">左目のカメラ</text>
+<use href="#cam" x="480" y="165"/><text x="480" y="208" text-anchor="middle" class="s">右目のカメラ</text>
+<text x="415" y="250" text-anchor="middle" class="s">ランタイムから届いた</text>
+<text x="415" y="274" text-anchor="middle" class="s">目の位置に置き、パネルを</text>
+<text x="415" y="298" text-anchor="middle" class="s">窓に見立てて描画する</text>
+<text x="415" y="345" text-anchor="middle" class="m">Camera3D + SubViewport</text>
+
+<path class="ln" d="M567,230 L607,230" marker-end="url(#ar)"/>
+
+<!-- 3 two pictures -->
+<rect class="box" x="610" y="80" width="230" height="300" rx="14"/>
+<text x="725" y="115" text-anchor="middle" class="t">③ 2枚の画像</text>
+<use href="#pic" x="680" y="230"/><use href="#pic" x="770" y="230"/>
+<text x="680" y="318" text-anchor="middle" class="s">左目</text><text x="770" y="318" text-anchor="middle" class="s">右目</text>
+<text x="725" y="350" text-anchor="middle" class="s">をシートに貼る</text>
+
+<path class="ln" d="M842,230 L882,230" marker-end="url(#ar)"/>
+
+<!-- 4 XRCamera3D -->
+<rect class="hl" x="885" y="80" width="240" height="300" rx="14"/>
+<text x="1005" y="115" text-anchor="middle" class="t">④ XRCamera3D</text>
+<rect x="945" y="150" width="120" height="90" rx="6" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="6 5"/>
+<g transform="translate(978,195) scale(0.55)"><use href="#pic"/></g><g transform="translate(1032,195) scale(0.55)"><use href="#pic"/></g>
+<text x="1005" y="262" text-anchor="middle" class="s">シート（レイヤー 20）</text>
+<text x="1005" y="300" text-anchor="middle" class="s" style="fill:#1d2329;font-weight:700">シートだけを映す</text>
+<text x="1005" y="324" text-anchor="middle" class="s">シーンは直接描画しない</text>
+<text x="1005" y="350" text-anchor="middle" class="s">左目に左、右目に右の画像</text>
+
+<path class="ln" d="M1127,230 L1167,230" marker-end="url(#ar)"/>
+
+<!-- 5 runtime + MN1 -->
+<rect class="box" x="1170" y="80" width="310" height="300" rx="14"/>
+<text x="1325" y="115" text-anchor="middle" class="t">⑤ ELF-MN1 に送る</text>
+<rect x="1182" y="150" width="172" height="70" rx="10" fill="#fff" stroke="#55606b" stroke-width="2"/>
+<text x="1268" y="180" text-anchor="middle" class="s" style="fill:#1d2329">Sony の</text>
+<text x="1268" y="204" text-anchor="middle" class="s" style="fill:#1d2329">OpenXR ランタイム</text>
+<path class="ln" d="M1356,185 L1380,185" marker-end="url(#ar)"/>
+<rect x="1385" y="130" width="70" height="120" rx="8" fill="#2b3138"/><rect x="1392" y="138" width="56" height="104" rx="3" fill="#202838"/>
+<use href="#ball" x="1420" y="170"/><use href="#cube" x="1420" y="208"/>
+<text x="1420" y="275" text-anchor="middle" class="t" style="font-size:17px">ELF-MN1</text>
+<text x="1325" y="330" text-anchor="middle" class="s">左右の画像を受け取った</text>
+<text x="1325" y="354" text-anchor="middle" class="s">ランタイムが ELF-MN1 に表示する</text>
+
+<!-- eye position feedback -->
+<path class="lb" d="M1205,148 L1205,60 L415,60 L415,78" marker-end="url(#arb)"/>
+<text x="810" y="50" text-anchor="middle" class="s" style="fill:#2f6fd6">目の位置（顔を検出している間だけ届く。外れたら最後の正しい位置を使う）</text>
+
+<!-- compare -->
+<rect x="20" y="420" width="1460" height="320" rx="14" fill="#fbfbfd" stroke="#e3e7ec" stroke-width="2"/>
+<text x="750" y="458" text-anchor="middle" class="t">標準の使い方との違い</text>
+
+<text x="50" y="505" class="t" style="font-size:18px">標準の使い方</text>
+<use href="#ball" x="330" y="530"/><use href="#cube" x="370" y="535"/>
+<text x="350" y="575" text-anchor="middle" class="s">シーン</text>
+<path class="ln" d="M405,532 L465,532" marker-end="url(#ar)"/>
+<rect x="470" y="505" width="170" height="54" rx="10" fill="#fff" stroke="#55606b" stroke-width="2"/>
+<text x="555" y="538" text-anchor="middle" class="s" style="fill:#1d2329">XRCamera3D</text>
+<path class="ln" d="M642,532 L702,532" marker-end="url(#ar)"/>
+<text x="712" y="526" class="s" style="fill:#1d2329">XRCamera3D がシーンを直接描画する。目の位置と視野角は</text>
+<text x="712" y="550" class="s" style="fill:#1d2329">ランタイムの値をそのまま使うため、顔が外れると<tspan style="fill:#c2410c;font-weight:700"> 画面が灰色一色 </tspan>になる</text>
+
+<line x1="50" y1="595" x2="1450" y2="595" stroke="#e3e7ec" stroke-width="2"/>
+
+<text x="50" y="640" class="t" style="font-size:18px;fill:#2f6fd6">このテンプレート</text>
+<use href="#ball" x="330" y="665"/><use href="#cube" x="370" y="670"/>
+<text x="350" y="710" text-anchor="middle" class="s">シーン</text>
+<path class="ln" d="M405,667 L445,667" marker-end="url(#ar)"/>
+<rect x="450" y="640" width="120" height="54" rx="10" fill="#fff" stroke="#55606b" stroke-width="2"/>
+<text x="510" y="673" text-anchor="middle" class="s" style="fill:#1d2329">目のカメラ</text>
+<path class="ln" d="M572,667 L602,667" marker-end="url(#ar)"/>
+<rect x="607" y="640" width="120" height="54" rx="10" fill="#eef4ff" stroke="#2f6fd6" stroke-width="2"/>
+<text x="667" y="673" text-anchor="middle" class="s" style="fill:#1d2329">XRCamera3D</text>
+<path class="ln" d="M729,667 L759,667" marker-end="url(#ar)"/>
+<text x="770" y="661" class="s" style="fill:#1d2329">目の位置を自分のコードで確かめてから描画するため、顔が外れても</text>
+<text x="770" y="685" class="s" style="fill:#1d2329">最後の正しい位置から描画を続けられる。XRCamera3D は送り出すだけ</text>
+</g>
+</svg>

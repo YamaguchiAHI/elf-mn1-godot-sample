@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 500" width="1240" height="500">
+  <!-- The runtime's lengths are ten times the real ones: XROrigin3D.world_scale = 0.1 makes 1 Godot unit = 1 real metre. -->
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans JP', sans-serif; fill: #1f2733; font-size: 19px; }
+      .h { font-size: 22px; font-weight: 700; }
+      .s { font-size: 16px; fill: #4a5566; }
+      .c { font-family: 'Noto Sans Mono', 'Noto Sans JP', monospace; font-size: 19px; fill: #0b5cad; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="500" fill="#ffffff"/>
+
+  <rect x="40" y="40" width="440" height="420" rx="14" fill="#f4f6f9" stroke="#c9d1dc" stroke-width="2"/>
+  <text class="h" x="260" y="82" text-anchor="middle">OpenXR ランタイムの長さ</text>
+  <rect x="80" y="130" width="120" height="240" fill="#dfe8f2" stroke="#334155" stroke-width="3"/>
+  <text x="140" y="400" text-anchor="middle" class="s">パネル</text>
+  <text x="230" y="200">パネル</text>
+  <text x="230" y="228" class="c">0.68 × 1.36 m</text>
+  <text x="230" y="290">実物で 40 cm 先の目</text>
+  <text x="230" y="318" class="c">4.0 m</text>
+  <text x="260" y="440" text-anchor="middle" class="s">実物の 10 倍の大きさで返ってくる</text>
+
+  <line x1="500" y1="250" x2="740" y2="250" stroke="#0b5cad" stroke-width="4" marker-end="url(#ar)"/>
+  <text x="620" y="222" text-anchor="middle" class="c">world_scale = 0.1</text>
+  <text x="620" y="284" text-anchor="middle" class="s">XROrigin3D に設定</text>
+
+  <rect x="760" y="40" width="440" height="420" rx="14" fill="#f4f6f9" stroke="#c9d1dc" stroke-width="2"/>
+  <text class="h" x="980" y="82" text-anchor="middle">Godot のワールド（実寸）</text>
+  <rect x="834" y="238" width="12" height="24" fill="#dfe8f2" stroke="#334155" stroke-width="2"/>
+  <text x="840" y="400" text-anchor="middle" class="s">パネル</text>
+  <line x1="840" y1="380" x2="840" y2="270" stroke="#9aa5b4" stroke-width="1.2"/>
+  <text x="930" y="200">パネル</text>
+  <text x="930" y="228" class="c">0.06804 × 0.13608 m</text>
+  <text x="930" y="290">実物で 40 cm 先の目</text>
+  <text x="930" y="318" class="c">0.4 m</text>
+  <text x="980" y="440" text-anchor="middle" class="s">Godot の 1 単位が実物の 1 m になる</text>
+</svg>
