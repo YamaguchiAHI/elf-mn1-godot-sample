@@ -18,7 +18,7 @@
 | Windows PC | |
 | ELF-MN1 | スタンドに立てた通常の置き方で使います。 |
 | [Spatial Reality Display Settings](https://xyn.sony.net/ja/developer/setup/spatial-reality-display-mini/download-info2) 3.0.0 | インストールすると、ソニーの OpenXR ランタイムが、使用するランタイムとして登録されます。 |
-| [Godot](https://godotengine.org/) 4.8 以降 | 標準版で動作します。C# 版は不要です。4.7 でも動作します。 |
+| [Godot](https://godotengine.org/) 4.8 以降 | 標準版で動作します。C# 版は不要です。Godot 4.7 を使う場合は[バージョン](#バージョン)を参照してください。 |
 
 動作を確認した組み合わせは次のとおりです。
 
@@ -28,6 +28,18 @@
 | Spatial Reality Display Settings | 3.0.0.10220 |
 | OS | Windows 11 |
 | グラフィックス API | Direct3D 12 |
+
+## バージョン
+
+Godot のバージョンごとに[リリース](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases)を用意しています。
+どちらもサンプルの動作は同じで、違うのはプロジェクトを保存した Godot のバージョンと、解説に載せたエディタの画像です。
+
+| リリース | Godot |
+|---|---|
+| [v1.1.0](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases/tag/v1.1.0)（最新） | 4.8 |
+| [v1.0.0](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases/tag/v1.0.0) | 4.7 |
+
+Godot 4.7 を使う場合は v1.0.0 をダウンロードしてください。
 
 ## 動かし方
 
@@ -154,9 +166,14 @@ through Godot's built-in OpenXR only. No Sony SDK or plug-in is used or included
 
 - A Windows PC and an ELF-MN1 on its stand
 - Spatial Reality Display Settings 3.0.0 (installing it registers Sony's OpenXR runtime)
-- Godot 4.8 or later (the standard build; 4.7 works as well)
+- Godot 4.8 or later (the standard build)
 
 Tested with Godot 4.8 (and 4.7.2) and Spatial Reality Display Settings 3.0.0.10220 on Windows 11.
+
+### Versions
+
+The [releases](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases) differ only in the Godot version the project is saved with and the editor pictures in the docs:
+[v1.1.0](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases/tag/v1.1.0) (latest) for Godot 4.8, and [v1.0.0](https://github.com/YamaguchiAHI/elf-mn1-godot-sample/releases/tag/v1.0.0) for Godot 4.7.
 
 ### Run
 
