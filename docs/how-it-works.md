@@ -15,7 +15,7 @@
 
 ## ゼロからプロジェクトをセットアップする
 
-この手順は、Godot 4.7.2、Spatial Reality Display Settings 3.0.0.10220、Windows 11 の環境で動作を確認しています。
+この手順は、Godot 4.8、Spatial Reality Display Settings 3.0.0.10220、Windows 11 の環境で動作を確認しています。
 ELF-MN1 を接続し、Spatial Reality Display Settings で認識されている状態から始めます。
 
 ### 1. プロジェクトを作成する

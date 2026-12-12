@@ -18,13 +18,13 @@
 | Windows PC | |
 | ELF-MN1 | スタンドに立てた通常の置き方で使います。 |
 | [Spatial Reality Display Settings](https://xyn.sony.net/ja/developer/setup/spatial-reality-display-mini/download-info2) 3.0.0 | インストールすると、ソニーの OpenXR ランタイムが、使用するランタイムとして登録されます。 |
-| [Godot](https://godotengine.org/) 4.7 以降 | 標準版で動作します。C# 版は不要です。 |
+| [Godot](https://godotengine.org/) 4.8 以降 | 標準版で動作します。C# 版は不要です。4.7 でも動作します。 |
 
 動作を確認した組み合わせは次のとおりです。
 
 | 項目 | バージョン |
 |---|---|
-| Godot | 4.7.2 |
+| Godot | 4.8（4.7.2 でも確認） |
 | Spatial Reality Display Settings | 3.0.0.10220 |
 | OS | Windows 11 |
 | グラフィックス API | Direct3D 12 |
@@ -85,6 +85,8 @@ ELF-MN1 の画面で、パネルの中央で立方体が回転し、その上に
 | XR > Shaders > Enabled | オン | `xr/shaders/enabled=true` |
 | Rendering > Renderer > Rendering Method | forward_plus | `rendering/renderer/rendering_method="forward_plus"` |
 | Rendering > Rendering Device > Driver.windows | d3d12 | `rendering/rendering_device/driver.windows="d3d12"` |
+
+Rendering Method の forward_plus は既定値のため、Godot が `project.godot` を保存するときに省略されます。
 
 Direct3D 12 にするのは、ソニーのランタイムが Direct3D 11・12 と OpenGL に対応し、Vulkan には対応していないためです。
 Godot の Windows 版は既定で Vulkan を使うので、変更しないと OpenXR が開始されません。
@@ -152,9 +154,9 @@ through Godot's built-in OpenXR only. No Sony SDK or plug-in is used or included
 
 - A Windows PC and an ELF-MN1 on its stand
 - Spatial Reality Display Settings 3.0.0 (installing it registers Sony's OpenXR runtime)
-- Godot 4.7 or later (the standard build)
+- Godot 4.8 or later (the standard build; 4.7 works as well)
 
-Tested with Godot 4.7.2 and Spatial Reality Display Settings 3.0.0.10220 on Windows 11.
+Tested with Godot 4.8 (and 4.7.2) and Spatial Reality Display Settings 3.0.0.10220 on Windows 11.
 
 ### Run
 
